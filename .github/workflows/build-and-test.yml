@@ -200,7 +200,7 @@ jobs:
           fi
           if [[ ${{ matrix.config.os }} = macos* ]]; then
             brew install -q "$APT_BASE" ${{ matrix.config.packages }}
-            if [[ ${{ matrix.config.name }} = arm64-macOS* ]]; then
+            if [[ ${{ matrix.config.name }} = macOS-latest ]]; then
               if [ "${{ matrix.config.native-boost }}" = "true" ]; then
                 brew tap --force homebrew/core
                 brew tap-new --no-git pivx/versions
