@@ -175,7 +175,7 @@ jobs:
             os: macos-15
             python-version: '3.12'
             packages: autoconf automake libtool miniupnpc libnatpmp pkg-config qt@5 zmq libevent qrencode gmp libsodium
-            packages-force: boost@1.85
+            boost: boost@1.85
             boost_root: true
             cc: clang
             cxx: clang++
@@ -197,9 +197,11 @@ jobs:
           fi
           if [[ ${{ matrix.config.os }} = macos* ]]; then
             brew install -q "$APT_BASE" ${{ matrix.config.packages }}
-            if [[ ${{ matrix.config.packages-force }} ]]; then
+            if [[ ${{ matrix.config.boost }} = boost* ]]; then
               brew tap --force homebrew/core
-              brew version-install boost 1.85
+              brew tap-new --no-git yourname/versions
+              brew extract --version=1.85 boost yourname/versions
+              brew install yourname/versions/boost@1.85
             fi
           fi
 
@@ -310,7 +312,8 @@ jobs:
             id: macOS-nodepends-latest
             os: macos-15
             python-version: '3.12'
-            packages: autoconf automake ccache libtool boost@1.85 miniupnpc libnatpmp pkg-config qt@5 zmq libevent qrencode gmp libsodium librsvg
+            packages: autoconf automake ccache libtool miniupnpc libnatpmp pkg-config qt@5 zmq libevent qrencode gmp libsodium librsvg
+            boost: boost@1.85
             unit_tests: true
             functional_tests: true
             goal: deploy
@@ -339,6 +342,13 @@ jobs:
             if [[ ${{ matrix.config.name }} = arm64-macOS* ]]; then
               install_name_tool -change "@rpath/libbrotlicommon.1.dylib" "/opt/homebrew/lib/libbrotlicommon.1.dylib" /opt/homebrew/lib/libbrotlidec.1.dylib
               install_name_tool -change "@rpath/libbrotlicommon.1.dylib" "/opt/homebrew/lib/libbrotlicommon.1.dylib" /opt/homebrew/lib/libbrotlienc.1.dylib
+              if [[ ${{ matrix.config.boost }} = boost* ]]; then
+                brew tap --force homebrew/core
+                brew tap --force homebrew/core
+                brew tap-new --no-git yourname/versions
+                brew extract --version=1.85 boost yourname/versions
+                brew install yourname/versions/boost@1.85
+              fi
             fi
           fi
 
