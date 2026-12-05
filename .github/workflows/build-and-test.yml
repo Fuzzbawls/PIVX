@@ -174,7 +174,8 @@ jobs:
           - name: macOS-latest
             os: macos-15
             python-version: '3.12'
-            packages: autoconf automake libtool boost@1.85 miniupnpc libnatpmp pkg-config qt@5 zmq libevent qrencode gmp libsodium
+            packages: autoconf automake libtool miniupnpc libnatpmp pkg-config qt@5 zmq libevent qrencode gmp libsodium
+            packages-force: boost@1.85
             boost_root: true
             cc: clang
             cxx: clang++
@@ -196,6 +197,10 @@ jobs:
           fi
           if [[ ${{ matrix.config.os }} = macos* ]]; then
             brew install -q "$APT_BASE" ${{ matrix.config.packages }}
+            if [[ ${{ matrix.config.packages-force }} ]]; then
+              brew tap --force homebrew/core
+              brew version-install boost 1.85
+            fi
           fi
 
       - name: Install BerkeleyDB
