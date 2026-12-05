@@ -489,7 +489,7 @@ jobs:
             id: macOS-nodepends-latest
             os: macos-15
             python-version: '3.12'
-            packages: boost@1.85 miniupnpc libnatpmp pkg-config zmq libevent qrencode gmp libsodium
+            packages: miniupnpc libnatpmp pkg-config zmq libevent qrencode gmp libsodium
 
     steps:
       - name: Initialize Python
@@ -505,6 +505,13 @@ jobs:
           fi
           if [[ ${{ matrix.config.os }} = macos* ]]; then
             brew install -q ${{ matrix.config.packages }}
+            if [[ ${{ matrix.config.os}} = macos-15 ]]; then
+              brew tap --force homebrew/core
+              brew tap --force homebrew/core
+              brew tap-new --no-git pivx/versions
+              brew extract --version=1.85 boost pivx/versions
+              brew install pivx/versions/boost@1.85
+            fi
           fi
           pip install pyzmq
 
