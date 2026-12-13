@@ -142,6 +142,8 @@ jobs:
       CCACHE_DIR: ${{ github.workspace }}/.ccache
       CCACHE_SIZE: 500M
       CCACHE_COMPRESS: 1
+      HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK: 1
+      HOMEBREW_NO_INSTALL_UPGRADE: 1
     defaults:
       run:
         shell: bash
@@ -199,7 +201,7 @@ jobs:
             sudo apt-get install --no-install-recommends --no-upgrade -qq "$APT_BASE" ${{ matrix.config.packages }}
           fi
           if [[ ${{ matrix.config.os }} = macos* ]]; then
-            brew install -q "$APT_BASE" ${{ matrix.config.packages }}
+            brew install --overwrite -q "$APT_BASE" ${{ matrix.config.packages }}
             if [ "${{ matrix.config.native-boost }}" = "true" ]; then
               brew tap --force homebrew/core
               brew tap-new --no-git pivx/versions
@@ -272,6 +274,8 @@ jobs:
       CCACHE_COMPRESS: 1
       WINEDEBUG: fixme-all
       BOOST_TEST_RANDOM: 1 # random seed based on the current time
+      HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK: 1
+      HOMEBREW_NO_INSTALL_UPGRADE: 1
     defaults:
       run:
         shell: bash
@@ -343,7 +347,7 @@ jobs:
             sudo apt-get install --no-install-recommends --no-upgrade -qq "$APT_BASE" ${{ matrix.config.packages }}
           fi
           if [[ ${{ matrix.config.os }} = macos* ]]; then
-            brew install -q ${{ matrix.config.packages }}
+            brew install --overwrite -q ${{ matrix.config.packages }}
             pip install ds_store mac_alias
             if [[ ${{ matrix.config.name }} = arm64-macOS* ]]; then
               install_name_tool -change "@rpath/libbrotlicommon.1.dylib" "/opt/homebrew/lib/libbrotlicommon.1.dylib" /opt/homebrew/lib/libbrotlidec.1.dylib
@@ -458,6 +462,9 @@ jobs:
     name: Native-${{ matrix.config.name }}-tests
     runs-on: ${{ matrix.config.os }}
     needs: build_native_wallet
+    env:
+      HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK: 1
+      HOMEBREW_NO_INSTALL_UPGRADE: 1
     defaults:
       run:
         shell: bash
@@ -506,7 +513,7 @@ jobs:
             sudo apt-get install --no-install-recommends --no-upgrade -qq ${{ matrix.config.packages }}
           fi
           if [[ ${{ matrix.config.os }} = macos* ]]; then
-            brew install -q ${{ matrix.config.packages }}
+            brew install --overwrite -q ${{ matrix.config.packages }}
             if [ "${{ matrix.config.native-boost }}" = "true" ]; then
               brew tap --force homebrew/core
               brew tap --force homebrew/core
