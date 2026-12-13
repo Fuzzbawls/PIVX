@@ -143,7 +143,6 @@ jobs:
       CCACHE_SIZE: 500M
       CCACHE_COMPRESS: 1
       HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK: 1
-      HOMEBREW_NO_INSTALL_UPGRADE: 1
     defaults:
       run:
         shell: bash
@@ -275,7 +274,6 @@ jobs:
       WINEDEBUG: fixme-all
       BOOST_TEST_RANDOM: 1 # random seed based on the current time
       HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK: 1
-      HOMEBREW_NO_INSTALL_UPGRADE: 1
     defaults:
       run:
         shell: bash
@@ -464,7 +462,6 @@ jobs:
     needs: build_native_wallet
     env:
       HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK: 1
-      HOMEBREW_NO_INSTALL_UPGRADE: 1
     defaults:
       run:
         shell: bash
