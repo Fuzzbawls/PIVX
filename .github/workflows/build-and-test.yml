@@ -167,7 +167,7 @@ jobs:
 
           - name: macOS
             os: macos-15-intel
-            python-version: '3.12'
+            python-version: '3.15'
             packages: autoconf automake libtool miniupnpc libnatpmp pkg-config qt@5 zmq libevent qrencode gmp libsodium
             native-boost: true
             boost_root: true
@@ -176,7 +176,7 @@ jobs:
 
           - name: macOS-latest
             os: macos-15
-            python-version: '3.12'
+            python-version: '3.15'
             packages: autoconf automake libtool miniupnpc libnatpmp pkg-config qt@5 zmq libevent qrencode gmp libsodium
             native-boost: true
             boost_root: true
@@ -304,7 +304,7 @@ jobs:
           - name: x64-macOS
             id: macOS-nodepends
             os: macos-15-intel
-            python-version: '3.12'
+            python-version: '3.15'
             packages: autoconf automake ccache libtool miniupnpc libnatpmp pkg-config qt@5 zmq libevent qrencode gmp libsodium librsvg
             native-boost: true
             unit_tests: true
@@ -317,7 +317,7 @@ jobs:
           - name: arm64-macOS-latest
             id: macOS-nodepends-latest
             os: macos-15
-            python-version: '3.12'
+            python-version: '3.15'
             packages: autoconf automake ccache libtool miniupnpc libnatpmp pkg-config qt@5 zmq libevent qrencode gmp libsodium librsvg
             native-boost: true
             unit_tests: true
@@ -482,14 +482,14 @@ jobs:
           - name: x64-macOS
             id: macOS-nodepends
             os: macos-15-intel
-            python-version: '3.12'
+            python-version: '3.15'
             packages: miniupnpc libnatpmp pkg-config zmq libevent qrencode gmp libsodium
             native-boost: true
 
           - name: arm64-macOS-latest
             id: macOS-nodepends-latest
             os: macos-15
-            python-version: '3.12'
+            python-version: '3.15'
             packages: miniupnpc libnatpmp pkg-config zmq libevent qrencode gmp libsodium
             native-boost: true
 
