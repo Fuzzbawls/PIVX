@@ -168,7 +168,7 @@ jobs:
 
           - name: macOS
             os: macos-15-intel
-            python-version: '3.15'
+            python-version: '3.12'
             packages: autoconf automake libtool miniupnpc libnatpmp pkg-config qt@5 zmq libevent qrencode gmp libsodium
             native-boost: true
             boost_root: true
@@ -177,7 +177,7 @@ jobs:
 
           - name: macOS-latest
             os: macos-15
-            python-version: '3.15'
+            python-version: '3.12'
             packages: autoconf automake libtool miniupnpc libnatpmp pkg-config qt@5 zmq libevent qrencode gmp libsodium
             native-boost: true
             boost_root: true
@@ -200,7 +200,7 @@ jobs:
             sudo apt-get install --no-install-recommends --no-upgrade -qq "$APT_BASE" ${{ matrix.config.packages }}
           fi
           if [[ ${{ matrix.config.os }} = macos* ]]; then
-            brew install --overwrite -q "$APT_BASE" ${{ matrix.config.packages }}
+            brew install --overwrite --force -q "$APT_BASE" ${{ matrix.config.packages }}
             if [ "${{ matrix.config.native-boost }}" = "true" ]; then
               brew tap --force homebrew/core
               brew tap-new --no-git pivx/versions
@@ -306,7 +306,7 @@ jobs:
           - name: x64-macOS
             id: macOS-nodepends
             os: macos-15-intel
-            python-version: '3.15'
+            python-version: '3.12'
             packages: autoconf automake ccache libtool miniupnpc libnatpmp pkg-config qt@5 zmq libevent qrencode gmp libsodium librsvg
             native-boost: true
             unit_tests: true
@@ -319,7 +319,7 @@ jobs:
           - name: arm64-macOS-latest
             id: macOS-nodepends-latest
             os: macos-15
-            python-version: '3.15'
+            python-version: '3.12'
             packages: autoconf automake ccache libtool miniupnpc libnatpmp pkg-config qt@5 zmq libevent qrencode gmp libsodium librsvg
             native-boost: true
             unit_tests: true
@@ -345,7 +345,7 @@ jobs:
             sudo apt-get install --no-install-recommends --no-upgrade -qq "$APT_BASE" ${{ matrix.config.packages }}
           fi
           if [[ ${{ matrix.config.os }} = macos* ]]; then
-            brew install --overwrite -q ${{ matrix.config.packages }}
+            brew install --overwrite --force -q ${{ matrix.config.packages }}
             pip install ds_store mac_alias
             if [[ ${{ matrix.config.name }} = arm64-macOS* ]]; then
               install_name_tool -change "@rpath/libbrotlicommon.1.dylib" "/opt/homebrew/lib/libbrotlicommon.1.dylib" /opt/homebrew/lib/libbrotlidec.1.dylib
@@ -486,14 +486,14 @@ jobs:
           - name: x64-macOS
             id: macOS-nodepends
             os: macos-15-intel
-            python-version: '3.15'
+            python-version: '3.12'
             packages: miniupnpc libnatpmp pkg-config zmq libevent qrencode gmp libsodium
             native-boost: true
 
           - name: arm64-macOS-latest
             id: macOS-nodepends-latest
             os: macos-15
-            python-version: '3.15'
+            python-version: '3.12'
             packages: miniupnpc libnatpmp pkg-config zmq libevent qrencode gmp libsodium
             native-boost: true
 
@@ -510,7 +510,7 @@ jobs:
             sudo apt-get install --no-install-recommends --no-upgrade -qq ${{ matrix.config.packages }}
           fi
           if [[ ${{ matrix.config.os }} = macos* ]]; then
-            brew install --overwrite -q ${{ matrix.config.packages }}
+            brew install --overwrite --force -q ${{ matrix.config.packages }}
             if [ "${{ matrix.config.native-boost }}" = "true" ]; then
               brew tap --force homebrew/core
               brew tap --force homebrew/core
