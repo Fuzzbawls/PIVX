@@ -142,7 +142,6 @@ jobs:
       CCACHE_DIR: ${{ github.workspace }}/.ccache
       CCACHE_SIZE: 500M
       CCACHE_COMPRESS: 1
-      HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK: 1
     defaults:
       run:
         shell: bash
@@ -165,15 +164,6 @@ jobs:
             native-boost: false
             cc: gcc
             cxx: g++
-
-          - name: macOS
-            os: macos-15-intel
-            python-version: '3.12'
-            packages: autoconf automake libtool miniupnpc libnatpmp pkg-config qt@5 zmq libevent qrencode gmp libsodium
-            native-boost: true
-            boost_root: true
-            cc: clang
-            cxx: clang++
 
           - name: macOS-latest
             os: macos-15
@@ -200,7 +190,7 @@ jobs:
             sudo apt-get install --no-install-recommends --no-upgrade -qq "$APT_BASE" ${{ matrix.config.packages }}
           fi
           if [[ ${{ matrix.config.os }} = macos* ]]; then
-            brew install --overwrite --force -q "$APT_BASE" ${{ matrix.config.packages }}
+            brew install -q "$APT_BASE" ${{ matrix.config.packages }}
             if [ "${{ matrix.config.native-boost }}" = "true" ]; then
               brew tap --force homebrew/core
               brew tap-new --no-git pivx/versions
@@ -273,7 +263,6 @@ jobs:
       CCACHE_COMPRESS: 1
       WINEDEBUG: fixme-all
       BOOST_TEST_RANDOM: 1 # random seed based on the current time
-      HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK: 1
     defaults:
       run:
         shell: bash
@@ -302,19 +291,6 @@ jobs:
             functional_tests: true
             goal: install
             BITCOIN_CONFIG: "--enable-zmq --enable-debug --with-gui=qt5 CPPFLAGS='-DARENA_DEBUG -DDEBUG_LOCKORDER'"
-
-          - name: x64-macOS
-            id: macOS-nodepends
-            os: macos-15-intel
-            python-version: '3.12'
-            packages: autoconf automake ccache libtool miniupnpc libnatpmp pkg-config qt@5 zmq libevent qrencode gmp libsodium librsvg
-            native-boost: true
-            unit_tests: true
-            functional_tests: true
-            goal: deploy
-            cc: clang
-            cxx: clang++
-            BITCOIN_CONFIG: "--enable-zmq --enable-gui --enable-reduce-exports --enable-werror --enable-debug"
 
           - name: arm64-macOS-latest
             id: macOS-nodepends-latest
@@ -345,7 +321,7 @@ jobs:
             sudo apt-get install --no-install-recommends --no-upgrade -qq "$APT_BASE" ${{ matrix.config.packages }}
           fi
           if [[ ${{ matrix.config.os }} = macos* ]]; then
-            brew install --overwrite --force -q ${{ matrix.config.packages }}
+            brew install -q ${{ matrix.config.packages }}
             pip install ds_store mac_alias
             if [[ ${{ matrix.config.name }} = arm64-macOS* ]]; then
               install_name_tool -change "@rpath/libbrotlicommon.1.dylib" "/opt/homebrew/lib/libbrotlicommon.1.dylib" /opt/homebrew/lib/libbrotlidec.1.dylib
@@ -483,13 +459,6 @@ jobs:
             packages: python3-zmq libevent-dev bsdmainutils libboost-system1.74-dev libboost-filesystem1.74-dev libboost-chrono1.74-dev libboost-test1.74-dev libboost-thread1.74-dev libminiupnpc-dev libnatpmp-dev libzmq3-dev libqrencode-dev libgmp-dev libsodium-dev
             native-boost: false
 
-          - name: x64-macOS
-            id: macOS-nodepends
-            os: macos-15-intel
-            python-version: '3.12'
-            packages: miniupnpc libnatpmp pkg-config zmq libevent qrencode gmp libsodium
-            native-boost: true
-
           - name: arm64-macOS-latest
             id: macOS-nodepends-latest
             os: macos-15
@@ -510,7 +479,7 @@ jobs:
             sudo apt-get install --no-install-recommends --no-upgrade -qq ${{ matrix.config.packages }}
           fi
           if [[ ${{ matrix.config.os }} = macos* ]]; then
-            brew install --overwrite --force -q ${{ matrix.config.packages }}
+            brew install -q ${{ matrix.config.packages }}
             if [ "${{ matrix.config.native-boost }}" = "true" ]; then
               brew tap --force homebrew/core
               brew tap --force homebrew/core
